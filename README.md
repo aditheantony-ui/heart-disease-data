@@ -1,33 +1,61 @@
-# Heart Disease UCI Dataset
+# Heart Disease UCI Dataset - Data Preprocessing Using Excel
 
 ## Project Overview
-This project focuses on preprocessing the Heart Disease UCI Dataset using Microsoft Excel. The objective was to clean the dataset and prepare it for further analysis and visualization.
 
-## Dataset Information
-The dataset contains patient health records and heart disease-related attributes.
+This project focuses on preprocessing the Heart Disease UCI Dataset using Microsoft Excel. The objective was to clean the dataset by handling missing values, removing duplicate records, correcting invalid values, and preparing the data for further analysis.
 
-## Preprocessing Steps Performed
+---
 
-### 1. Duplicate Records
-- Duplicate records were identified and removed from the dataset.
+## Dataset Features
 
-### 2. Missing Value Handling
+| Column Name | Description |
+|------------|-------------|
+| id | Patient Identifier |
+| age | Age of Patient |
+| sex | Gender of Patient |
+| dataset | Source Dataset |
+| cp | Chest Pain Type |
+| trestbps | Resting Blood Pressure |
+| chol | Serum Cholesterol |
+| fbs | Fasting Blood Sugar |
+| restecg | Resting Electrocardiographic Results |
+| thalach | Maximum Heart Rate Achieved |
+| exang | Exercise Induced Angina |
+| oldpeak | ST Depression Induced by Exercise Relative to Rest |
+| slope | Slope of Peak Exercise ST Segment |
+| ca | Number of Major Vessels Colored by Fluoroscopy |
+| thal | Thalassemia Status |
+| num | Heart Disease Diagnosis |
 
-#### Numerical Columns
-Missing values were replaced using the Median value of the respective column.
+---
+
+# Data Preprocessing Performed
+
+## 1. Duplicate Record Handling
+
+Duplicate records were identified and removed using Excel's Remove Duplicates feature.
+
+---
+
+## 2. Missing Value Handling
+
+### Numerical Columns
+
+Median imputation was used for numerical attributes.
 
 | Column | Method |
 |----------|----------|
-| trestbps | Median = 130 |
-| chol | Median = 223 |
-| thalach | Median = 140 |
-| oldpeak | Median |
-| ca | Median |
+| trestbps | Missing values replaced using Median (130) |
+| chol | Missing values replaced using Median (223) |
+| thalach | Missing values replaced using Median (140) |
+| oldpeak | Missing values replaced using Median |
+| ca | Missing values replaced using Median |
 
-#### Categorical Columns
-Missing values were replaced using the Mode (most frequent value).
+### Categorical Columns
 
-| Column | Mode |
+Mode imputation was used for categorical attributes.
+
+| Column | Mode Used |
 |----------|----------|
 | fbs | FALSE |
 | restecg | normal |
@@ -35,58 +63,106 @@ Missing values were replaced using the Mode (most frequent value).
 | slope | flat |
 | thal | normal |
 
-### 3. Invalid Value Treatment
+---
 
-#### Replaced Invalid Zero Values
-The following columns contained invalid zero values which were treated as missing values and replaced using the median:
+## 3. Invalid Value Processing
 
-- trestbps
-- chol
+### Resting Blood Pressure (trestbps)
 
-#### Valid Zero Values Retained
-Zero values were retained in the following columns because they represent valid observations:
+- Missing values replaced using Median (130)
+- Invalid zero values replaced using Median (130)
 
-- ca
-- oldpeak
-- num
+### Cholesterol (chol)
 
-### 4. Data Validation
-- Numerical columns were checked for missing values.
-- Categorical columns were checked for missing values and mode imputation was applied.
-- Invalid values were corrected.
-- Dataset consistency was verified.
+- Missing values replaced using Median (223)
+- Invalid zero values replaced using Median (223)
+
+---
+
+## 4. Valid Zero Values Retained
+
+The following columns contain valid zero values and were not modified:
+
+| Column |
+|----------|
+| ca |
+| oldpeak |
+| num |
+
+---
+
+## 5. Data Quality Checks
+
+The dataset was reviewed for:
+
+- Missing values
+- Duplicate records
+- Invalid values
+- Numerical consistency
+- Categorical consistency
+
+---
 
 ## Excel Functions Used
 
 ### Median
+
 ```excel
 =MEDIAN(range)
 ```
 
-### Mode (Categorical Columns)
+### Count Categorical Values
+
 ```excel
 =COUNTIF(range,"value")
 ```
 
-### Missing Value Imputation
-- Numerical columns → Median
-- Categorical columns → Mode
+### Count TRUE Values
 
-## Result
+```excel
+=COUNTIF(range,TRUE)
+```
 
-The dataset was successfully preprocessed by:
+### Count FALSE Values
 
-- Removing duplicate records
-- Handling missing values
-- Replacing invalid values
-- Applying median imputation for numerical attributes
-- Applying mode imputation for categorical attributes
-- Preparing the dataset for further analysis
+```excel
+=COUNTIF(range,FALSE)
+```
+
+---
+
+## Summary of Cleaning Actions
+
+| Column | Action Performed |
+|----------|----------|
+| trestbps | Median Imputation |
+| chol | Median Imputation |
+| fbs | Mode Imputation |
+| restecg | Mode Imputation |
+| thalach | Median Imputation |
+| exang | Mode Imputation |
+| slope | Mode Imputation |
+| ca | Median Imputation |
+| oldpeak | Median Imputation |
+| thal | Mode Imputation |
+
+---
 
 ## Tools Used
 
 - Microsoft Excel
 
-## Author
+---
 
-Data Preprocessing Project - Heart Disease UCI Dataset
+## Result
+
+The Heart Disease UCI Dataset was successfully preprocessed by:
+
+- Removing duplicate records
+- Handling missing values
+- Replacing invalid values
+- Applying median imputation to numerical variables
+- Applying mode imputation to categorical variables
+- Preparing the dataset for further analysis and visualization
+
+The cleaned dataset is ready for data analytics and reporting.
