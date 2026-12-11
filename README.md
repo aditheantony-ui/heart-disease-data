@@ -1,4 +1,4 @@
-# Heart Disease UCI Dataset - Data Preprocessing
+# Heart Disease UCI Dataset
 
 ## Project Overview
 This project focuses on preprocessing the Heart Disease UCI Dataset using Microsoft Excel. The objective was to clean the dataset and prepare it for further analysis and visualization.
